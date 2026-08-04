@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="development" type="FlutterRunConfigurationType" factoryName="Flutter">
+    <option name="buildFlavor" value="development" />
+    <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
+    <option name="additionalArgs" value="--dart-define=FLAVOR=development --dart-define-from-file=env/development.json --web-port=7357" />
+    <method v="2" />
+  </configuration>
+</component>

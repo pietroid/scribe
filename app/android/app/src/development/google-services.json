@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "821841697935",
+    "project_id": "atomico-studio-template-dev",
+    "storage_bucket": "atomico-studio-template-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:821841697935:android:207496dd5f5f3dbae2a4fa",
+        "android_client_info": {
+          "package_name": "com.atomicostudio.template.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "821841697935-kfsgh0qmn2svrgmmf2taevln6lka49jp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.atomicostudio.template.dev",
+            "certificate_hash": "d051b7f59e2208066883668fa0c62130729ede15"
+          }
+        },
+        {
+          "client_id": "821841697935-pc08k57vjnega979pcds2lkqg7gvj337.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCISrd_uD-IL3j7HGKrg225QSq9_-3ssLo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "821841697935-pc08k57vjnega979pcds2lkqg7gvj337.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "821841697935-rvbfl85cheocse887i3m5nqbvbi8ukr0.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.atomicostudio.template.dev"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

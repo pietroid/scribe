@@ -1,0 +1,4 @@
+{
+  "GOOGLE_SIGN_IN_CLIENT_ID": "YOUR_PRODUCTION_WEB_CLIENT_ID",
+  "API_BASE_URL": "https://your-production-backend-url.run.app"
+}
