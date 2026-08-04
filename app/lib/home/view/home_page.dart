@@ -1,6 +1,6 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:atomico_studio_template/app/app.dart';
-import 'package:atomico_studio_template/l10n/l10n.dart';
+import 'package:scribe/app/app.dart';
+import 'package:scribe/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// {@template home_page}

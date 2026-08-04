@@ -1,5 +1,5 @@
 name: auth
-description: Authentication package for Atomico Studio Template.
+description: Authentication package for Scribe.
 version: 0.1.0+1
 publish_to: none
 

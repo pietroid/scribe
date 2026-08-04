@@ -1,4 +1,6 @@
 {
   "GOOGLE_SIGN_IN_CLIENT_ID": "YOUR_PRODUCTION_WEB_CLIENT_ID",
+  "PROJECT_ID": "scribe-study",
+  "BACKEND_SERVICE_ACCOUNT": "scribe-backend@scribe-study.iam.gserviceaccount.com",
   "API_BASE_URL": "https://your-production-backend-url.run.app"
 }

@@ -59,9 +59,11 @@ class DefaultFirebaseOptions {
     messagingSenderId: '217079134587',
     projectId: 'atomico-studio-template',
     storageBucket: 'atomico-studio-template.firebasestorage.app',
-    androidClientId: '217079134587-7efagstl9snqtk4es5sfkdlu5u6dacde.apps.googleusercontent.com',
-    iosClientId: '217079134587-epdnu7mddqicn6voq100k2cvhpu63jq3.apps.googleusercontent.com',
-    iosBundleId: 'com.atomicostudio.template',
+    androidClientId:
+        '217079134587-7efagstl9snqtk4es5sfkdlu5u6dacde.apps.googleusercontent.com',
+    iosClientId:
+        '217079134587-epdnu7mddqicn6voq100k2cvhpu63jq3.apps.googleusercontent.com',
+    iosBundleId: 'com.pietroid.scribe',
   );
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyAzhtwbxzbfsHgwH-uorxTaUkkot76Gd50',

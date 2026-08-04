@@ -47,29 +47,28 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAa3t92f40uNCGwTAFFKsVPEhxYBAHOMDc',
-    appId: '1:821841697935:web:aa6643509652c77ee2a4fa',
-    messagingSenderId: '821841697935',
-    projectId: 'atomico-studio-template-dev',
-    authDomain: 'atomico-studio-template-dev.firebaseapp.com',
-    storageBucket: 'atomico-studio-template-dev.firebasestorage.app',
+    apiKey: 'AIzaSyAw8iSbyHYFX5MfsCkR4mz_ODkhZdEz-Ws',
+    appId: '1:82829937690:web:f166f8918ccb2436b315a3',
+    messagingSenderId: '82829937690',
+    projectId: 'scribe-study-dev',
+    authDomain: 'scribe-study-dev.firebaseapp.com',
+    storageBucket: 'scribe-study-dev.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCISrd_uD-IL3j7HGKrg225QSq9_-3ssLo',
-    appId: '1:821841697935:android:207496dd5f5f3dbae2a4fa',
-    messagingSenderId: '821841697935',
-    projectId: 'atomico-studio-template-dev',
-    storageBucket: 'atomico-studio-template-dev.firebasestorage.app',
+    apiKey: 'AIzaSyAg48poF-M2HjTsPm4Vqs-WdfMuZ6SjZFQ',
+    appId: '1:82829937690:android:cb3d763d317cad52b315a3',
+    messagingSenderId: '82829937690',
+    projectId: 'scribe-study-dev',
+    storageBucket: 'scribe-study-dev.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCWF98TY-L7xCXmwudOWJX0UwLmR3eRGqc',
-    appId: '1:821841697935:ios:5790aaf7e120c2ade2a4fa',
-    messagingSenderId: '821841697935',
-    projectId: 'atomico-studio-template-dev',
-    storageBucket: 'atomico-studio-template-dev.firebasestorage.app',
-    androidClientId: '821841697935-kfsgh0qmn2svrgmmf2taevln6lka49jp.apps.googleusercontent.com',
-    iosClientId: '821841697935-rvbfl85cheocse887i3m5nqbvbi8ukr0.apps.googleusercontent.com',
-    iosBundleId: 'com.atomicostudio.template.dev',
+    apiKey: 'AIzaSyBv6D1RQn-BBRtF0_n24HwXHZWb5BJr2uU',
+    appId: '1:82829937690:ios:d85d54a002f932fdb315a3',
+    messagingSenderId: '82829937690',
+    projectId: 'scribe-study-dev',
+    storageBucket: 'scribe-study-dev.firebasestorage.app',
+    iosClientId: '82829937690-qhqlimg7fvnpva984mmc83shlcf3jhq7.apps.googleusercontent.com',
+    iosBundleId: 'com.pietroid.scribe.dev',
   );
 }

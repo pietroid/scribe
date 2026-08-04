@@ -1,4 +1,4 @@
-/// Authentication package for Atomico Studio Template.
+/// Authentication package for Scribe.
 library;
 
 export 'src/auth_bloc/auth_bloc.dart';

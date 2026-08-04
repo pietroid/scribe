@@ -6,16 +6,37 @@ set -euo pipefail
 # Re-downloads/regenerates Firebase configuration files for both
 # production and development flavors.
 #
-# This script assumes the production project is `atomico-studio-template` and
-# the development project is `atomico-studio-template-dev`. If your project
-# names differ, edit the variables below or the `--ios-bundle-id` /
-# `--android-package-name` flags.
-
-PROD_PROJECT_ID="atomico-studio-template"
-DEV_PROJECT_ID="${PROD_PROJECT_ID}-dev"
+# Project IDs are read from the committed env files:
+#   - app/env/production.json  -> PROD_PROJECT_ID
+#   - app/env/development.json -> DEV_PROJECT_ID
+#
+# If the env file does not contain a PROJECT_ID, the defaults are used:
+#   - Production: scribe-study
+#   - Development: scribe-study-dev
 
 # Navigate to the project root (where this script lives)
 cd "$(dirname "$0")"
+
+read_json_field() {
+  local file="$1"
+  local key="$2"
+  local default="$3"
+
+  if [ -f "$file" ] && command -v jq >/dev/null 2>&1; then
+    jq -r ".${key} // empty" "$file" || true
+  elif [ -f "$file" ] && command -v python3 >/dev/null 2>&1; then
+    python3 -c "import json; print(json.load(open('$file')).get('$key', ''))" || true
+  else
+    echo ""
+  fi
+}
+
+PROD_PROJECT_ID="$(read_json_field env/production.json PROJECT_ID scribe-study)"
+DEV_PROJECT_ID="$(read_json_field env/development.json PROJECT_ID scribe-study-dev)"
+
+# Fall back to defaults if the env files did not contain the values
+PROD_PROJECT_ID="${PROD_PROJECT_ID:-scribe-study}"
+DEV_PROJECT_ID="${DEV_PROJECT_ID:-scribe-study-dev}"
 
 echo "Updating Firebase configs..."
 echo "  Production project: $PROD_PROJECT_ID"
@@ -30,13 +51,13 @@ mkdir -p android/app/src/development
 rm -f lib/firebase_options.dart
 rm -f android/app/google-services.json
 
-echo "=> Configuring production flavor..."
+# echo "=> Configuring production flavor..."
 flutterfire configure \
   --project="$PROD_PROJECT_ID" \
   --out=lib/firebase_options_production.dart \
   --platforms=android,ios,web \
-  --ios-bundle-id=com.atomicostudio.template \
-  --android-package-name=com.atomicostudio.template \
+  --ios-bundle-id=com.pietroid.scribe \
+  --android-package-name=com.pietroid.scribe \
   --overwrite-firebase-options \
   --yes
 
@@ -52,8 +73,8 @@ flutterfire configure \
   --project="$DEV_PROJECT_ID" \
   --out=lib/firebase_options_development.dart \
   --platforms=android,ios,web \
-  --ios-bundle-id=com.atomicostudio.template.dev \
-  --android-package-name=com.atomicostudio.template.dev \
+  --ios-bundle-id=com.pietroid.scribe.dev \
+  --android-package-name=com.pietroid.scribe.dev \
   --overwrite-firebase-options \
   --yes
 

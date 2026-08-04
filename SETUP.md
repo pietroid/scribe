@@ -2,7 +2,7 @@
 
 # 1. Package and App Name
 
-- Replace all instances of `com.atomicostudio.template` with your package name.
+- Replace all instances of `com.pietroid.scribe` with your package name.
 - Replace `"Atomico Studio Template"` with your app name.
 
 # 2. Icon and Splash Screen
@@ -14,13 +14,13 @@
 # 3. Firebase
 
 This template is pre-wired for **production** and **development** Firebase flavors.
-The existing Firebase project `atomico-studio-template` is the production project.
+The existing Firebase project `scribe-study` is the production project.
 Create a separate Firebase project for development and run the commands below.
 
 ## 3.1. Firebase Project
 
 - Create a Firebase project for each flavor (Prod, Dev). Usually prod is a regular name and dev is appended with `-dev` (e.g. `myapp` and `myapp-dev`).
-- The production project for this template is `atomico-studio-template`.
+- The production project for this template is `scribe-study`.
 
 ## 3.2. Firestore Database
 
@@ -47,22 +47,6 @@ The app uses the [`google_sign_in`](https://pub.dev/packages/google_sign_in) plu
    - Your production domain(s), e.g. `https://yourproject.firebaseapp.com`.
 4. **People API**: Enable the [People API](https://console.cloud.google.com/apis/library/people.googleapis.com) in both projects. `google_sign_in` uses it to fetch the user's profile.
 
-### iOS URL Schemes
-
-On iOS, `google_sign_in` uses the native **iOS client ID** from `GoogleService-Info.plist` (not the web client ID). The app registers the reversed iOS client IDs as URL schemes in the shared `ios/Runner/Info.plist`.
-
-After running `./update_firebase_config.sh`, verify that the following entries in `ios/Runner/Info.plist` still match the `REVERSED_CLIENT_ID` values in:
-
-- `ios/Runner/GoogleService-Info-Development.plist`
-- `ios/Runner/GoogleService-Info.plist`
-
-If the client IDs change, update the `CFBundleURLSchemes` entries in `ios/Runner/Info.plist` accordingly.
-
-## 3.5. Firebase Auth - SHA-1 For Android
-
-- Follow https://developers.google.com/android/guides/client-auth to extract the SHA-1 fingerprint for your debug and release keystores.
-- Add the SHA-1 fingerprints to both Firebase projects (Prod and Dev) in the Android app settings. This is required for Google Sign-In to work on Android.
-
 ## 3.6. Install CLI tools
 
 - Install the [Firebase CLI](https://firebase.google.com/docs/cli#setup_update_cli)
@@ -80,7 +64,10 @@ If the client IDs change, update the `CFBundleURLSchemes` entries in `ios/Runner
 
 ## 3.7. Automatic configuration
 
-Run the helper script. Change the PROD_PROJECT_ID based on your Firebase Project ID.
+Run the helper script. Project IDs are read from:
+
+- `app/env/production.json` (`PROJECT_ID`)
+- `app/env/development.json` (`PROJECT_ID`)
 
 ```bash
 ./update_firebase_config.sh
@@ -102,6 +89,22 @@ Whenever you add a new app to a Firebase project or rotate keys, just re-run:
 ```bash
 ./update_firebase_config.sh
 ```
+
+### iOS URL Schemes
+
+On iOS, `google_sign_in` uses the native **iOS client ID** from `GoogleService-Info.plist` (not the web client ID). The app registers the reversed iOS client IDs as URL schemes in the shared `ios/Runner/Info.plist`.
+
+After running `./update_firebase_config.sh`, verify that the following entries in `ios/Runner/Info.plist` still match the `REVERSED_CLIENT_ID` values in:
+
+- `ios/Runner/GoogleService-Info-Development.plist`
+- `ios/Runner/GoogleService-Info.plist`
+
+If the client IDs change, update the `CFBundleURLSchemes` entries in `ios/Runner/Info.plist` accordingly.
+
+## 3.5. Firebase Auth - SHA-1 For Android
+
+- Follow https://developers.google.com/android/guides/client-auth to extract the SHA-1 fingerprint for your debug and release keystores.
+- Add the SHA-1 fingerprints to both Firebase projects (Prod and Dev) in the Android app settings. This is required for Google Sign-In to work on Android.
 
 # 4. Backend API
 
@@ -135,23 +138,45 @@ Create a dedicated service account for **each** environment:
 
 | Environment | Firebase project | Cloud Run service account |
 |-------------|------------------|---------------------------|
-| Dev | `atomico-studio-template-dev` | `atomico-backend@atomico-studio-template-dev.iam.gserviceaccount.com` |
-| Prod | `atomico-studio-template` | `atomico-backend@atomico-studio-template.iam.gserviceaccount.com` |
+| Dev | `scribe-study-dev` | `scribe-backend@scribe-study-dev.iam.gserviceaccount.com` |
+| Prod | `scribe-study` | `scribe-backend@scribe-study.iam.gserviceaccount.com` |
 
 Each account must have these roles on its own Firebase project:
 
 - `Firebase Admin SDK Administrator Service Agent`
 - `Cloud Datastore User` (for Firestore)
 
+### Create the service account
+
+A helper script is provided in the app directory. It reads the project and service
+account name from the env file:
+
+```bash
+cd app
+./create-backend-account.sh
+```
+
+To create the production account instead:
+
+```bash
+./create-backend-account.sh --env-file env/production.json
+```
+
+Or pass the values directly:
+
+```bash
+./create-backend-account.sh scribe-study-dev scribe-backend
+```
+
 ### Running locally
 
 1. In the Firebase console, go to **Project Settings > Service Accounts**.
 2. Generate a private key for the **dev** service account and download the JSON.
-3. Save it somewhere outside the repo (e.g. `~/.keys/atomico-backend-dev.json`).
+3. Save it somewhere outside the repo (e.g. `~/.keys/scribe-backend-dev.json`).
 4. Point `GOOGLE_APPLICATION_CREDENTIALS` to that file:
 
    ```bash
-   export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.keys/atomico-backend-dev.json"
+   export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.keys/scribe-backend-dev.json"
    ```
 
 The backend will pick the service account automatically via Application Default
@@ -159,10 +184,10 @@ Credentials. No `.env` file is required.
 
 ### Run the backend locally
 
-Environment files are used only for the HTTP port:
+Environment files are loaded by the deploy script and by `npm run`:
 
-- `.env.development` → `PORT=3000` (loaded by `npm run start:dev`)
-- `.env.production` → `PORT=8080` (loaded by `npm run start:prod`)
+- `.env.development` → `PORT=3000`, `PROJECT_ID=scribe-study-dev`, `FIREBASE_PROJECT_ID=scribe-study-dev`, `BACKEND_SERVICE_ACCOUNT=...`
+- `.env.production` → `PORT=8080`, `PROJECT_ID=scribe-study`, `FIREBASE_PROJECT_ID=scribe-study`, `BACKEND_SERVICE_ACCOUNT=...`
 - `.env.local` / `.env` → optional local overrides (gitignored)
 
 ```bash
@@ -173,7 +198,78 @@ npm run start:dev
 
 The Flutter app will call `POST /users/signup` after a successful sign-in to create the user record in Firestore.
 
-## 4.3. Deploy to Cloud Run
+## 4.3. First-time Cloud deployment
+
+If the Google Cloud project was created recently and has never been deployed to, you must enable billing and grant the required permissions before Cloud Build can deploy the backend.
+
+### 1. Link a billing account
+
+Cloud Build and Cloud Run require a billing account linked to the project, even when usage stays within the free tier.
+
+1. Go to https://console.cloud.google.com/billing and create a billing account.
+2. Link it to the project:
+
+   ```bash
+   gcloud billing projects link scribe-study-dev --billing-account=YOUR_BILLING_ACCOUNT_ID
+   ```
+
+   Or use the Cloud Console billing page.
+
+### 2. Enable required APIs
+
+```bash
+gcloud services enable run.googleapis.com
+gcloud services enable cloudbuild.googleapis.com
+gcloud services enable artifactregistry.googleapis.com
+```
+
+### 3. Grant Service Usage Consumer permission
+
+The user running the deploy command needs the `roles/serviceusage.serviceUsageConsumer` role on the project:
+
+```bash
+gcloud projects add-iam-policy-binding scribe-study-dev \
+  --member="user:pietrodomingues@gmail.com" \
+  --role="roles/serviceusage.serviceUsageConsumer"
+```
+
+Replace the email with the account you use for `gcloud`.
+
+### 4. Grant Cloud Build service account permissions
+
+Cloud Build also needs permission to operate on the project. Enable the Cloud Build API first, then make sure the Cloud Build service account has the default roles:
+
+```bash
+PROJECT_NUMBER=$(gcloud projects describe scribe-study-dev --format='value(projectNumber)')
+
+gcloud projects add-iam-policy-binding scribe-study-dev \
+  --member="serviceAccount:${PROJECT_NUMBER}@cloudbuild.gserviceaccount.com" \
+  --role="roles/cloudbuild.builds.builder"
+
+gcloud projects add-iam-policy-binding scribe-study-dev \
+  --member="serviceAccount:${PROJECT_NUMBER}@cloudbuild.gserviceaccount.com" \
+  --role="roles/serviceusage.serviceUsageConsumer"
+```
+
+Only after these steps are complete can you deploy.
+
+### Troubleshooting: wrong default project
+
+If you see an error like:
+
+```
+NOT_FOUND: Service account projects/atomico-studio-template-dev/serviceAccounts/scribe-backend@scribe-study-dev.iam.gserviceaccount.com does not exist.
+```
+
+Your `gcloud` CLI is targeting a different project than `scribe-study-dev`. Set the correct project first:
+
+```bash
+gcloud config set project scribe-study-dev
+```
+
+Then re-run the IAM commands and deploy. Alternatively, add `--project=scribe-study-dev` to every `gcloud` command.
+
+## 4.4. Deploy to Cloud Run
 
 The backend includes a `Dockerfile` configured for Cloud Run.
 
@@ -196,8 +292,8 @@ the service account attached to that Cloud Run revision:
 
 | Environment | Cloud Run service | Firebase project | Service account |
 |-------------|-------------------|------------------|-----------------|
-| Dev | `atomico-backend-dev` | `atomico-studio-template-dev` | `atomico-backend@atomico-studio-template-dev.iam.gserviceaccount.com` |
-| Prod | `atomico-backend` | `atomico-studio-template` | `atomico-backend@atomico-studio-template.iam.gserviceaccount.com` |
+| Dev | `scribe-backend-dev` | `scribe-study-dev` | `scribe-backend@scribe-study-dev.iam.gserviceaccount.com` |
+| Prod | `scribe-backend` | `scribe-study` | `scribe-backend@scribe-study.iam.gserviceaccount.com` |
 
 ### Override defaults
 
@@ -205,7 +301,7 @@ You can override the defaults via environment variables:
 
 ```bash
 export GOOGLE_CLOUD_REGION=europe-west1
-export GOOGLE_CLOUD_PROJECT=my-custom-project
+export PROJECT_ID=my-custom-project
 export BACKEND_SERVICE_NAME=my-custom-service
 export BACKEND_SERVICE_ACCOUNT=my-custom-sa@my-project.iam.gserviceaccount.com
 
@@ -228,6 +324,6 @@ file:
 
 ```json
 {
-  "API_BASE_URL": "https://atomico-backend-xxxxxxxxxx-region.run.app"
+  "API_BASE_URL": "https://scribe-backend-xxxxxxxxxx-region.run.app"
 }
 ```

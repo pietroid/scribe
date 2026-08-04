@@ -9,8 +9,9 @@ set -euo pipefail
 #   scripts/deploy.sh dev
 #   scripts/deploy.sh prod
 #
-# Each environment uses its own Firebase project and its own Cloud Run
-# service account. There are no Firebase credentials stored in .env files.
+# Environment-specific defaults (project, service name, service account) are read
+# from the committed .env.{development,production} files. Override them with
+# environment variables or by editing those files.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -26,14 +27,16 @@ GOOGLE_CLOUD_REGION="${GOOGLE_CLOUD_REGION:-us-central1}"
 
 case "$ENVIRONMENT" in
   dev|development)
-    DEFAULT_PROJECT_ID="atomico-studio-template-dev"
-    DEFAULT_SERVICE_NAME="atomico-backend-dev"
-    DEFAULT_SERVICE_ACCOUNT_NAME="atomico-backend"
+    ENV_FILE="$ROOT_DIR/.env.development"
+    DEFAULT_PROJECT_ID="scribe-study-dev"
+    DEFAULT_SERVICE_NAME="scribe-backend-dev"
+    DEFAULT_SERVICE_ACCOUNT="scribe-backend@scribe-study-dev.iam.gserviceaccount.com"
     ;;
   prod|production)
-    DEFAULT_PROJECT_ID="atomico-studio-template"
-    DEFAULT_SERVICE_NAME="atomico-backend"
-    DEFAULT_SERVICE_ACCOUNT_NAME="atomico-backend"
+    ENV_FILE="$ROOT_DIR/.env.production"
+    DEFAULT_PROJECT_ID="scribe-study"
+    DEFAULT_SERVICE_NAME="scribe-backend"
+    DEFAULT_SERVICE_ACCOUNT="scribe-backend@scribe-study.iam.gserviceaccount.com"
     ;;
   *)
     echo "Usage: scripts/deploy.sh <dev|prod>"
@@ -42,27 +45,29 @@ case "$ENVIRONMENT" in
     echo "  scripts/deploy.sh dev"
     echo "  scripts/deploy.sh prod"
     echo ""
+    echo "Configuration is read from server/.env.development or server/.env.production."
     echo "Override defaults with environment variables:"
     echo "  GOOGLE_CLOUD_REGION           (default: us-central1)"
-    echo "  GOOGLE_CLOUD_PROJECT            overrides the Firebase project for the env"
+    echo "  PROJECT_ID                      overrides the Firebase project for the env"
     echo "  BACKEND_SERVICE_NAME            overrides the Cloud Run service name"
     echo "  BACKEND_SERVICE_ACCOUNT         overrides the full Cloud Run service account email"
     exit 1
     ;;
 esac
 
-PROJECT_ID="${GOOGLE_CLOUD_PROJECT:-$DEFAULT_PROJECT_ID}"
-SERVICE_NAME="${BACKEND_SERVICE_NAME:-$DEFAULT_SERVICE_NAME}"
-
-# Service account email: prefer a full email if provided, otherwise build
-# <account-name>@<project-id>.iam.gserviceaccount.com.
-if [ -n "${BACKEND_SERVICE_ACCOUNT:-}" ]; then
-  SERVICE_ACCOUNT="$BACKEND_SERVICE_ACCOUNT"
-else
-  SERVICE_ACCOUNT="${DEFAULT_SERVICE_ACCOUNT_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
+# Load committed env file values (export so they are available to subshells)
+set -a
+if [ -f "$ENV_FILE" ]; then
+  # shellcheck source=/dev/null
+  source "$ENV_FILE"
 fi
+set +a
 
-IMAGE="gcr.io/${PROJECT_ID}/atomico-backend"
+PROJECT_ID="${PROJECT_ID:-$DEFAULT_PROJECT_ID}"
+SERVICE_NAME="${BACKEND_SERVICE_NAME:-$DEFAULT_SERVICE_NAME}"
+SERVICE_ACCOUNT="${BACKEND_SERVICE_ACCOUNT:-$DEFAULT_SERVICE_ACCOUNT}"
+
+IMAGE="gcr.io/${PROJECT_ID}/scribe-backend"
 
 echo "Deploying to Cloud Run"
 echo "  Environment: $ENVIRONMENT"

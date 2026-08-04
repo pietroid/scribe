@@ -1,10 +1,8 @@
 import 'package:api_client/api_client.dart';
-import 'package:atomico_studio_template/app/app.dart';
-import 'package:atomico_studio_template/bootstrap.dart';
-import 'package:atomico_studio_template/firebase_options_development.dart'
-    as dev;
-import 'package:atomico_studio_template/firebase_options_production.dart'
-    as prod;
+import 'package:scribe/app/app.dart';
+import 'package:scribe/bootstrap.dart';
+import 'package:scribe/firebase_options_development.dart' as dev;
+import 'package:scribe/firebase_options_production.dart' as prod;
 import 'package:auth/auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';

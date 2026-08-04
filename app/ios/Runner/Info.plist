@@ -73,34 +73,34 @@
 				</array>
 			</dict>
 		</dict>
-	<key>UIStatusBarHidden</key>
-	<false/>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>Google Sign-In (Development Web)</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.821841697935-pc08k57vjnega979pcds2lkqg7gvj337</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>Google Sign-In (Development iOS)</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.821841697935-rvbfl85cheocse887i3m5nqbvbi8ukr0</string>
-			</array>
-		</dict>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>Google Sign-In (Production iOS)</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>com.googleusercontent.apps.217079134587-epdnu7mddqicn6voq100k2cvhpu63jq3</string>
-			</array>
-		</dict>
-	</array>
-</dict>
+		<key>UIStatusBarHidden</key>
+		<false/>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>Google Sign-In (Development Web)</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.821841697935-pc08k57vjnega979pcds2lkqg7gvj337</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>Google Sign-In (Development iOS)</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.82829937690-qhqlimg7fvnpva984mmc83shlcf3jhq7</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>Google Sign-In (Production iOS)</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.217079134587-epdnu7mddqicn6voq100k2cvhpu63jq3</string>
+				</array>
+			</dict>
+		</array>
+	</dict>
 </plist>

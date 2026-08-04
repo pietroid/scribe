@@ -1,13 +1,13 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:atomico_studio_template/app/app.dart';
-import 'package:atomico_studio_template/home/home.dart';
-import 'package:atomico_studio_template/l10n/l10n.dart';
+import 'package:scribe/app/app.dart';
+import 'package:scribe/home/home.dart';
+import 'package:scribe/l10n/l10n.dart';
 import 'package:auth/auth.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 /// {@template app}
-/// Root widget for the Atomico Studio Template application.
+/// Root widget for the Scribe application.
 /// {@endtemplate}
 class App extends StatelessWidget {
   /// {@macro app}
@@ -16,22 +16,19 @@ class App extends StatelessWidget {
     required Future<void> Function(AppUser user) onUserAuthenticated,
     super.key,
   }) : _router = GoRouter(
-          initialLocation: initialLocation,
-          routes: [
-            GoRoute(
-              path: '/',
-              builder: (context, state) => const HomePage(),
-            ),
-            GoRoute(
-              path: '/auth',
-              builder: (context, state) => AuthScreen(
-                authRepository: context.read<AuthRepository>(),
-                onUserAuthenticated: onUserAuthenticated,
-                onAuthenticated: () => context.go('/'),
-              ),
-            ),
-          ],
-        );
+         initialLocation: initialLocation,
+         routes: [
+           GoRoute(path: '/', builder: (context, state) => const HomePage()),
+           GoRoute(
+             path: '/auth',
+             builder: (context, state) => AuthScreen(
+               authRepository: context.read<AuthRepository>(),
+               onUserAuthenticated: onUserAuthenticated,
+               onAuthenticated: () => context.go('/'),
+             ),
+           ),
+         ],
+       );
 
   final GoRouter _router;
 

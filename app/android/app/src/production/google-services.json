@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:217079134587:android:596929fe4f1b69b34e25de",
         "android_client_info": {
-          "package_name": "com.atomicostudio.template"
+          "package_name": "com.pietroid.scribe"
         }
       },
       "oauth_client": [
@@ -17,7 +17,7 @@
           "client_id": "217079134587-7efagstl9snqtk4es5sfkdlu5u6dacde.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.atomicostudio.template",
+            "package_name": "com.pietroid.scribe",
             "certificate_hash": "d051b7f59e2208066883668fa0c62130729ede15"
           }
         },
@@ -42,7 +42,7 @@
               "client_id": "217079134587-epdnu7mddqicn6voq100k2cvhpu63jq3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.atomicostudio.template"
+                "bundle_id": "com.pietroid.scribe"
               }
             }
           ]

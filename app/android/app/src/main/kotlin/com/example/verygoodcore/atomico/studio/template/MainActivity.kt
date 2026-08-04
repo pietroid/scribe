@@ -1,4 +1,4 @@
-package com.atomicostudio.template
+package com.pietroid.scribe
 
 import io.flutter.embedding.android.FlutterActivity
 

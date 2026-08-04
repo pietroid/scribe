@@ -66,7 +66,7 @@ class _AuthScreenView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Image.asset('assets/images/atomico_icon.png', height: 200),
+                Image.asset('assets/images/icon.png', height: 200),
                 const SizedBox(height: 48),
                 BlocBuilder<AuthBloc, AuthState>(
                   buildWhen: (previous, current) =>
