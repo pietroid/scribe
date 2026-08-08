@@ -1,7 +1,8 @@
 import 'package:app_ui/app_ui.dart';
-import 'package:scribe/app/app.dart';
-import 'package:scribe/l10n/l10n.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:scribe/app/app.dart';
+import 'package:scribe/home/view/widgets/home_empty_state.dart';
+import 'package:scribe/l10n/l10n.dart';
 
 /// {@template home_page}
 /// A sample home page that displays a centered "Hello World" message.
@@ -12,28 +13,6 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      appBar: AppBar(
-        title: Text(l10n.homeAppBarTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: l10n.homeLogoutButtonTooltip,
-            onPressed: () => context.read<AppBloc>().add(
-              const AppLogoutRequested(),
-            ),
-          ),
-        ],
-      ),
-      body: const Center(
-        child: Text(
-          'Hello World',
-          style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-        ),
-      ),
-    );
+    return const HomeEmptyState();
   }
 }

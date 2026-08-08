@@ -8,7 +8,10 @@ import 'package:google_fonts/google_fonts.dart';
 class AppTheme {
   /// The light [ThemeData].
   static ThemeData get light {
-    const appColors = AppColors();
+    const appColors = AppColors(
+      textFieldBackground: Color(0xFFE7E6DC),
+      cursorColor: Color(0xFF1C1C1C),
+    );
     final baseTheme = ThemeData.light();
 
     final rubikTextTheme = GoogleFonts.plusJakartaSansTextTheme(

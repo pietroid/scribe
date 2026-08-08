@@ -28,12 +28,14 @@ GOOGLE_CLOUD_REGION="${GOOGLE_CLOUD_REGION:-us-central1}"
 case "$ENVIRONMENT" in
   dev|development)
     ENV_FILE="$ROOT_DIR/.env.development"
+    NODE_ENV="development"
     DEFAULT_PROJECT_ID="scribe-study-dev"
     DEFAULT_SERVICE_NAME="scribe-backend-dev"
     DEFAULT_SERVICE_ACCOUNT="scribe-backend@scribe-study-dev.iam.gserviceaccount.com"
     ;;
   prod|production)
     ENV_FILE="$ROOT_DIR/.env.production"
+    NODE_ENV="production"
     DEFAULT_PROJECT_ID="scribe-study"
     DEFAULT_SERVICE_NAME="scribe-backend"
     DEFAULT_SERVICE_ACCOUNT="scribe-backend@scribe-study.iam.gserviceaccount.com"
@@ -97,7 +99,7 @@ gcloud run deploy "$SERVICE_NAME" \
   --platform=managed \
   --service-account="$SERVICE_ACCOUNT" \
   --allow-unauthenticated \
-  --clear-env-vars \
+  --set-env-vars="NODE_ENV=$NODE_ENV,PROJECT_ID=$PROJECT_ID,FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID:-$PROJECT_ID},BACKEND_SERVICE_ACCOUNT=$SERVICE_ACCOUNT" \
   --clear-secrets
 
 echo ""

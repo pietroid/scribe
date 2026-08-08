@@ -184,7 +184,7 @@ Credentials. No `.env` file is required.
 
 ### Run the backend locally
 
-Environment files are loaded by the deploy script and by `npm run`:
+Environment files are loaded by `npm run`:
 
 - `.env.development` → `PORT=3000`, `PROJECT_ID=scribe-study-dev`, `FIREBASE_PROJECT_ID=scribe-study-dev`, `BACKEND_SERVICE_ACCOUNT=...`
 - `.env.production` → `PORT=8080`, `PROJECT_ID=scribe-study`, `FIREBASE_PROJECT_ID=scribe-study`, `BACKEND_SERVICE_ACCOUNT=...`
@@ -271,7 +271,12 @@ Then re-run the IAM commands and deploy. Alternatively, add `--project=scribe-st
 
 ## 4.4. Deploy to Cloud Run
 
-The backend includes a `Dockerfile` configured for Cloud Run.
+The backend includes a `Dockerfile` configured for Cloud Run. The deploy script
+reads the matching `.env.{development,production}` file and passes the relevant
+values to the Cloud Run revision as runtime environment variables
+(`--set-env-vars`). The Dockerfile does not bake an env file into the image, so
+one image can be used for both dev and prod deployments without mixing up
+Firebase project IDs.
 
 ### Deploy dev
 
